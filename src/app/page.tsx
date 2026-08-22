@@ -272,7 +272,7 @@ const Hero = () => {
               />
             </div>
 
-            {/* Top Right: FOUNDER OF HONEST. (Above image) */}
+            {/* Top Right: FOUNDER OF HONEST. (Above image, clear of face) */}
             <motion.div 
               className="absolute -top-5 sm:-top-7 right-0 sm:right-2 z-20" 
               animate={{ y: [-5, 5, -5] }} 
@@ -283,9 +283,9 @@ const Hero = () => {
               </Sticker>
             </motion.div>
             
-            {/* Middle Left: AI BUILDER */}
+            {/* Lower Left (Shoulder level, below face): AI BUILDER */}
             <motion.div 
-              className="absolute top-1/3 -left-3 sm:-left-5 z-20" 
+              className="absolute top-[60%] -left-3 sm:-left-5 z-20" 
               animate={{ y: [6, -6, 6] }} 
               transition={{ duration: 5, repeat: Infinity, delay: 1 }}
             >
@@ -294,9 +294,9 @@ const Hero = () => {
               </Sticker>
             </motion.div>
 
-            {/* Bottom Right: BUILD. LEARN. SHIP. */}
+            {/* Lower Right (Torso level, below face): BUILD. LEARN. SHIP. */}
             <motion.div 
-              className="absolute bottom-12 sm:bottom-16 -right-1 sm:right-1 z-20" 
+              className="absolute bottom-8 sm:bottom-10 -right-1 sm:right-1 z-20" 
               animate={{ y: [-5, 5, -5] }} 
               transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
             >
