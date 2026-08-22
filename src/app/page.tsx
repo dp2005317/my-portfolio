@@ -126,7 +126,7 @@ const PlayfulButton = ({ children, variant = 'primary', className = '', ...props
 };
 
 const Sticker = ({ children, className = "", color = "bg-[var(--accent)]", rotate = "-rotate-6" }) => (
-  <div className={`absolute ${rotate} ${color} text-[var(--dark)] font-bold text-xs sm:text-base px-2 sm:px-4 py-1.5 sm:py-2 neo-border rounded-lg sm:rounded-xl shadow-[2px_2px_0px_rgba(15,23,42,1)] sm:shadow-[4px_4px_0px_rgba(15,23,42,1)] whitespace-nowrap z-20 hover:scale-110 transition-transform cursor-pointer flex items-center gap-1.5 sm:gap-2 ${className}`}>
+  <div className={`inline-flex items-center gap-1.5 sm:gap-2 ${rotate} ${color} text-[var(--dark)] font-bold text-xs sm:text-sm md:text-base px-2.5 sm:px-4 py-1.5 sm:py-2 neo-border rounded-lg sm:rounded-xl shadow-[3px_3px_0px_rgba(15,23,42,1)] whitespace-nowrap hover:scale-110 transition-transform cursor-pointer select-none ${className}`}>
     {children}
   </div>
 );
@@ -255,15 +255,15 @@ const Hero = () => {
         </div>
 
         {/* RIGHT COLUMN: Image & Stickers */}
-        <div className="lg:col-span-5 relative h-[380px] sm:h-[450px] lg:h-[650px] w-full mt-12 lg:mt-0">
+        <div className="lg:col-span-5 relative flex items-center justify-center w-full mt-12 lg:mt-0 px-4 sm:px-6">
           <motion.div 
             initial={{ scale: 0.8, opacity: 0, rotate: -5 }}
             animate={{ scale: 1, opacity: 1, rotate: 0 }}
             transition={{ type: "spring", bounce: 0.5, delay: 0.2 }}
-            className="relative w-full h-full flex items-center justify-center"
+            className="relative w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[380px] aspect-[4/5] my-8 sm:my-10"
           >
             {/* Pill shaped image container */}
-            <div className="relative w-[85%] h-[90%] bg-[var(--primary)] neo-border rounded-[4rem] shadow-[12px_12px_0px_#0f172a] overflow-hidden group">
+            <div className="relative w-full h-full bg-[var(--primary)] neo-border rounded-[3rem] sm:rounded-[4rem] shadow-[10px_10px_0px_#0f172a] sm:shadow-[12px_12px_0px_#0f172a] overflow-hidden group">
               <div className="absolute inset-0 bg-[var(--accent)] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out z-0"></div>
               <img 
                 src="https://avatars.githubusercontent.com/u/88098413?v=4" 
@@ -272,28 +272,47 @@ const Hero = () => {
               />
             </div>
 
-            {/* Floating Stickers using Framer Motion */}
-            <motion.div className="absolute top-4 sm:top-10 right-2 lg:-right-4 z-20" animate={{ y: [-10, 10, -10] }} transition={{ duration: 4, repeat: Infinity }}>
-              <Sticker rotate="rotate-6" color="bg-[var(--accent)]">
-                <Star className="w-3 h-3 sm:w-4 sm:h-4 fill-[var(--dark)]" /> FOUNDER OF HONEST.
+            {/* Top Right: FOUNDER OF HONEST. (Above image) */}
+            <motion.div 
+              className="absolute -top-5 sm:-top-7 right-0 sm:right-2 z-20" 
+              animate={{ y: [-5, 5, -5] }} 
+              transition={{ duration: 4, repeat: Infinity }}
+            >
+              <Sticker rotate="rotate-3" color="bg-[var(--accent)]">
+                <Star className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-[var(--dark)]" /> FOUNDER OF HONEST.
               </Sticker>
             </motion.div>
             
-            <motion.div className="absolute top-1/3 -left-2 sm:left-2 lg:-left-8 z-20" animate={{ y: [10, -10, 10] }} transition={{ duration: 5, repeat: Infinity, delay: 1 }}>
+            {/* Middle Left: AI BUILDER */}
+            <motion.div 
+              className="absolute top-1/3 -left-3 sm:-left-5 z-20" 
+              animate={{ y: [6, -6, 6] }} 
+              transition={{ duration: 5, repeat: Infinity, delay: 1 }}
+            >
               <Sticker rotate="-rotate-12" color="bg-[var(--pink)]">
                 AI BUILDER 🤖
               </Sticker>
             </motion.div>
-            
-            <motion.div className="absolute bottom-16 sm:bottom-24 -right-2 sm:right-2 lg:-right-6 z-20" animate={{ y: [-8, 8, -8] }} transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}>
+
+            {/* Bottom Right: BUILD. LEARN. SHIP. */}
+            <motion.div 
+              className="absolute bottom-12 sm:bottom-16 -right-1 sm:right-1 z-20" 
+              animate={{ y: [-5, 5, -5] }} 
+              transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
+            >
               <Sticker rotate="rotate-3" color="bg-[var(--green)] text-white">
-                <Rocket className="w-3 h-3 sm:w-4 sm:h-4 fill-white" /> BUILD. LEARN. SHIP.
+                <Rocket className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-white" /> BUILD. LEARN. SHIP.
               </Sticker>
             </motion.div>
             
-            <motion.div className="absolute bottom-4 sm:bottom-8 left-4 sm:left-6 lg:-left-2 z-20" animate={{ y: [5, -5, 5] }} transition={{ duration: 4.5, repeat: Infinity, delay: 2 }}>
+            {/* Bottom Left: 2024 - 2028 */}
+            <motion.div 
+              className="absolute -bottom-3 sm:-bottom-4 left-4 sm:left-6 z-20" 
+              animate={{ y: [4, -4, 4] }} 
+              transition={{ duration: 4.5, repeat: Infinity, delay: 2 }}
+            >
               <Sticker rotate="-rotate-6" color="bg-[var(--light)]">
-                <span className="font-handwriting text-sm sm:text-xl text-[var(--primary)]">2024 - 2028</span>
+                <span className="font-handwriting text-sm sm:text-lg text-[var(--primary)]">2024 - 2028</span>
               </Sticker>
             </motion.div>
 
@@ -490,10 +509,12 @@ const CheckIcon = () => (
 
 const Projects = () => {
   const projects = [
-    { id: "01", title: "HONEST.", desc: "Premium landing page for a creative agency.", tech: "Next.js, Tailwind", img: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--primary)]", link: "https://github.com/dp2005317" },
-    { id: "02", title: "R.J ENTERPRISE", desc: "Corporate security solutions website.", tech: "React, TypeScript", img: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--orange)]", link: "https://github.com/dp2005317" },
-    { id: "03", title: "LAKSHYAVEDH", desc: "High-energy modern gymnasium site.", tech: "Three.js, GSAP", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--green)]", link: "https://github.com/dp2005317" },
-    { id: "04", title: "CAFEBUCKS", desc: "Elegant e-commerce for premium roastery.", tech: "Framer Motion", img: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--pink)]", link: "https://github.com/dp2005317" },
+    { id: "01", title: "HONEST.", desc: "Premium landing page for a creative agency.", tech: "Next.js, Tailwind", img: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--primary)]", link: "https://honestvisions.app/" },
+    { id: "02", title: "R.J ENTERPRISE", desc: "Corporate security solutions website.", tech: "React, TypeScript", img: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--orange)]", link: "https://rjenterprise.org.in/" },
+    { id: "03", title: "LAKSHYAVEDH", desc: "High-energy modern gymnasium site.", tech: "Three.js, GSAP", img: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--green)]", link: "https://www.lakshyavedh.in/" },
+    { id: "04", title: "CAFEBUCKS", desc: "Elegant e-commerce for premium roastery.", tech: "Framer Motion", img: "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--pink)]", link: "https://cafebucks-three.vercel.app/" },
+    { id: "05", title: "RV SALON", desc: "Premium beauty salon and spa experience.", tech: "React, Tailwind", img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--dark)]", link: "https://rvbeauty.netlify.app/" },
+    { id: "06", title: "DRAWARC", desc: "A tool for drawing system design architecture.", tech: "Next.js, Framer", img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=1200&auto=format&fit=crop", color: "bg-[var(--primary)]", link: "https://drawarc.vercel.app/" },
   ];
 
   return (
