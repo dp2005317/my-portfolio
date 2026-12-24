@@ -33,7 +33,7 @@ export async function POST(req: Request) {
     }
 
     const chat = model.startChat({
-        history: historyToPass.map((msg: any) => ({
+        history: historyToPass.map((msg: { role: string; text: string }) => ({
             role: msg.role === 'model' ? 'model' : 'user',
             parts: [{ text: msg.text }]
         })),
