@@ -613,18 +613,27 @@ export function OrbitStage({
 
       const offset = localIdx - focusIdx;
       const absOff = Math.abs(offset);
-      const cardSpacing = isMobile ? worldW * 0.78 : worldW * 0.305;
-      const availStripH = Math.max(0.18, st.stripHeight) * worldH;
+      const availStripH = Math.max(0.24, st.stripHeight) * worldH;
       const stripCenterY = (0.5 - st.stripCenter) * worldH;
-      const maxFocusScale = clamp(availStripH * 0.86, 0.56, 1.18);
+      // Big, dramatic gallery card scale filling ~70% of the measured open gap (zero tiny 1.18 clamp!)
+      const maxFocusScale = isMobile
+        ? clamp(availStripH * 0.72, 0.85, 1.35)
+        : clamp(
+            Math.min(availStripH * 0.68, (worldW * 0.34) / CARD_ASPECT),
+            1.45,
+            2.65
+          );
+      const cardSpacing = isMobile
+        ? worldW * 0.82
+        : maxFocusScale * CARD_ASPECT * 0.88 + 0.55;
 
       const sx = offset * cardSpacing;
-      const sy = stripCenterY - absOff * 0.05;
-      const sz = 1.45 - Math.min(absOff, 3.0) * 1.1 - absOff * absOff * 0.06;
-      const sry = clamp(-offset * 0.16, -0.36, 0.36);
+      const sy = stripCenterY - absOff * 0.04;
+      const sz = 1.05 - Math.min(absOff, 3.0) * 1.15 - absOff * absOff * 0.06;
+      const sry = clamp(-offset * 0.16, -0.34, 0.34);
       const sScale = isMobile
-        ? lerp(Math.min(maxFocusScale, 0.96), 0.58, clamp(absOff, 0, 1.3) / 1.3)
-        : lerp(maxFocusScale, maxFocusScale * 0.54, clamp(absOff / 2.2, 0, 1));
+        ? lerp(maxFocusScale, maxFocusScale * 0.62, clamp(absOff, 0, 1.3) / 1.3)
+        : lerp(maxFocusScale, maxFocusScale * 0.66, clamp(absOff / 2.0, 0, 1));
 
       const isMatch = st.highlightedIds.has(rig.projectId);
       const filterActive = Boolean(st.activeFilter && st.activeFilter !== "All");

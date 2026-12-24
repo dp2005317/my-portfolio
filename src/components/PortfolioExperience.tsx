@@ -32,94 +32,98 @@ function smoothstep(edge0: number, edge1: number, x: number): number {
   return t * t * (3 - 2 * t);
 }
 
-/** Static HTML fallback when WebGL is unavailable or prefers-reduced-motion is enabled */
+/** Clean, 3D-free native-scroll hero for mobile (< 768px), short viewports, or reduced motion */
 function StaticHeroFallback({
   onNavigateWork,
+  isReducedMotion,
 }: {
   onNavigateWork: () => void;
+  isReducedMotion: boolean;
 }) {
   return (
-    <section
-      className="paper-surface relative flex min-h-[100svh] flex-col justify-between overflow-x-clip px-[4vw] pt-24 pb-0"
-    >
+    <section className="paper-surface relative flex min-h-[100svh] flex-col justify-between overflow-x-clip px-[5vw] pt-24 pb-0">
       <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-end relative">
-        {/* Heading behind portrait */}
-        <div className="w-full text-center md:text-left md:absolute md:inset-x-0 md:top-[46%] md:-translate-y-1/2 md:flex md:items-baseline md:justify-between z-10 pointer-events-none select-none mb-6 md:mb-0">
+        <div className="w-full text-center mb-4 md:mb-0 md:text-left md:absolute md:inset-x-0 md:top-[44%] md:-translate-y-1/2 md:flex md:items-baseline md:justify-between z-10 pointer-events-none select-none">
           <div>
-            <h1 className="font-serif text-[clamp(3.6rem,10vw,9.2rem)] leading-[0.9] tracking-[-0.04em] text-[var(--ink)] md:inline">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-2.5 md:hidden">
+              Portfolio · <IstClock />
+            </p>
+            <h1 className="font-serif text-[clamp(3.3rem,14vw,7.4rem)] leading-[0.92] tracking-[-0.04em] text-[var(--ink)] md:inline">
               {SITE.firstName}{" "}
               <em className="italic md:hidden">{SITE.lastName}</em>
             </h1>
-            <p className="mt-2 text-sm sm:text-base text-[var(--ink-muted)]">
+            <p className="mt-2 text-[15px] sm:text-base text-[var(--ink-muted)]">
               {SITE.role}
+              <span className="md:hidden">
+                {" "}
+                ·{" "}
+                <span className="text-[#c94f1c] font-medium">HONEST.</span>
+              </span>
             </p>
           </div>
           <div className="hidden md:block text-right">
             <span
               aria-hidden="true"
-              className="font-serif italic text-[clamp(3.6rem,10vw,9.2rem)] leading-[0.9] tracking-[-0.04em] text-[var(--ink)]"
+              className="font-serif italic text-[clamp(3.6rem,10vw,8.6rem)] leading-[0.9] tracking-[-0.04em] text-[var(--ink)]"
             >
               {SITE.lastName}
             </span>
-            <p className="mt-2 text-sm sm:text-base font-medium text-[var(--cobalt)]">
+            <p className="mt-2 text-sm sm:text-base font-medium text-[#c94f1c]">
               {SITE.studioLine}
             </p>
           </div>
         </div>
 
-        {/* Two rear previews behind shoulders */}
-        <div
-          aria-hidden="true"
-          className="hidden sm:block pointer-events-none absolute left-[6%] bottom-[26%] z-10 w-[18vw] max-w-[230px] aspect-[16/10] overflow-hidden rounded-[8px] shadow-xl -rotate-3"
-        >
-          <img
-            src={(PROJECTS.find((p) => p.id === "rj-enterprise") ?? PROJECTS[1]).desktopImage}
-            alt=""
-            className="h-full w-full object-cover object-top"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="hidden sm:block pointer-events-none absolute right-[6%] bottom-[29%] z-10 w-[18vw] max-w-[230px] aspect-[16/10] overflow-hidden rounded-[8px] shadow-xl rotate-3"
-        >
-          <img
-            src={(PROJECTS.find((p) => p.id === "honest") ?? PROJECTS[0]).desktopImage}
-            alt=""
-            className="h-full w-full object-cover object-top"
-          />
+        {/* Crisp native mobile controls above portrait (zero overlap, 100% smooth!) */}
+        <div className="relative z-30 flex items-center justify-center gap-3 mb-5 md:hidden">
+          <button
+            type="button"
+            onClick={onNavigateWork}
+            className="studio-pill-btn min-h-[44px] bg-[#121110] px-5 text-xs font-medium text-white shadow-sm hover:bg-[#EE753E]"
+          >
+            <span>View work</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+          <span className="inline-flex min-h-[44px] items-center rounded-full border border-black/10 bg-[#f2efea]/90 px-4 font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
+            {isReducedMotion ? "Reduced motion" : "Scroll ↓"}
+          </span>
         </div>
 
-        {/* Cutout portrait */}
-        <img
-          src={SITE.portrait.webp}
-          alt={SITE.portrait.alt}
-          className="relative z-20 block w-[90vw] max-w-[780px] md:h-[72svh] md:w-auto object-contain object-bottom"
-        />
-
-        {/* One foreground preview across shirt */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[4%] sm:bottom-[5%] z-30 w-[44vw] sm:w-[19vw] max-w-[260px] aspect-[16/10] overflow-hidden rounded-[8px] shadow-2xl"
-        >
-          <img
-            src={(PROJECTS.find((p) => p.id === "cafebucks") ?? PROJECTS[0]).desktopImage}
-            alt=""
-            className="h-full w-full object-cover object-top"
-          />
+        {/* Clean crisp cutout halftone portrait (zero 3D cards, native touch-pan-y scrolling!) */}
+        <div className="relative z-20 mx-auto h-[50svh] w-[112vw] max-w-[520px] sm:h-[62svh] sm:w-[90vw] sm:max-w-[780px] md:h-[74svh]">
+          {isReducedMotion ? (
+            <img
+              src={SITE.portrait.webp}
+              alt={SITE.portrait.alt}
+              className="h-full w-full object-contain object-bottom"
+            />
+          ) : (
+            <HalftoneRepulsion
+              mode="image"
+              imageSrc={SITE.portrait.webp}
+              dotStyle="print"
+              objectFit="contain"
+              accentColor="#EE753E"
+              gap={4.0}
+              radius={68}
+              ariaLabel={SITE.portrait.alt}
+            />
+          )}
         </div>
       </div>
 
-      <div className="pointer-events-auto relative z-40 flex items-center justify-between py-4 md:absolute md:inset-x-[4vw] md:bottom-6 md:py-0">
+      {/* Desktop static fallback footer bar */}
+      <div className="pointer-events-auto hidden md:flex relative z-40 items-center justify-between py-4 md:absolute md:inset-x-[4vw] md:bottom-6 md:py-0">
         <button
           type="button"
           onClick={onNavigateWork}
-          className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium text-[var(--ink)] underline underline-offset-4 hover:text-[var(--cobalt)]"
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-black/10 bg-[#f2efea]/92 px-4 text-sm font-medium text-[var(--ink)] hover:text-[#c94f1c]"
         >
           <span>View work</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </button>
         <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
-          Static reduced-motion view
+          {isReducedMotion ? "Reduced-motion view" : "Scroll to explore ↓"}
         </p>
       </div>
     </section>
@@ -141,6 +145,7 @@ export function PortfolioExperience() {
   const [briefInput, setBriefInput] = useState<string>("");
   const [contactBrief, setContactBrief] = useState<string>("");
   const [useStaticFallback, setUseStaticFallback] = useState<boolean>(false);
+  const [isReducedMotion, setIsReducedMotion] = useState<boolean>(false);
   const [isShortLandscape, setIsShortLandscape] = useState<boolean>(false);
 
   const storyWrapperRef = useRef<HTMLDivElement>(null);
@@ -194,24 +199,25 @@ export function PortfolioExperience() {
     storyStateRef.current.invalidate();
   }, [activeFilter, hoveredProjectId, manualFocusIdx, orbitPaused]);
 
-  // Detect prefers-reduced-motion & short landscape viewports
+  // Disable 3D WebGL OrbitStage on mobile (< 768px), reduced motion, or short landscape viewports
   useEffect(() => {
     const check = () => {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
       const shortLand = window.innerHeight < 520 && window.innerWidth > window.innerHeight;
+      setIsReducedMotion(reduced);
       setIsShortLandscape(shortLand);
-      if (reduced || shortLand) {
-        setUseStaticFallback(true);
-      } else {
-        setUseStaticFallback(false);
-      }
+      setUseStaticFallback(reduced || isMobile || shortLand);
     };
     check();
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    mq.addEventListener("change", check);
+    const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mqMobile = window.matchMedia("(max-width: 767px)");
+    mqReduced.addEventListener("change", check);
+    mqMobile.addEventListener("change", check);
     window.addEventListener("resize", check);
     return () => {
-      mq.removeEventListener("change", check);
+      mqReduced.removeEventListener("change", check);
+      mqMobile.removeEventListener("change", check);
       window.removeEventListener("resize", check);
     };
   }, []);
@@ -553,29 +559,33 @@ export function PortfolioExperience() {
       <main>
         {useStaticFallback ? (
           <>
-            <StaticHeroFallback onNavigateWork={() => jumpToSection("work")} />
+            <StaticHeroFallback
+              onNavigateWork={() => jumpToSection("work")}
+              isReducedMotion={isReducedMotion}
+            />
 
-            {/* Static normal-flow Index & Brief */}
+            {/* Crisp native 3D-free Process & Brief flow (smooth 120Hz mobile scroll!) */}
             <section
               id="process"
-              className="paper-surface px-[4vw] py-20 border-t border-black/8"
+              className="paper-surface px-[5vw] py-16 sm:py-24 border-t border-black/8"
             >
-              <div className="mx-auto max-w-[1440px] grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-                <div className="lg:col-span-6">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-                    Index · {String(PROJECTS.length).padStart(2, "0")} Projects
-                  </p>
-                  <p className="mt-4 font-serif text-3xl sm:text-5xl leading-[1.06] tracking-[-0.025em] text-[var(--ink)]">
-                    I start with a rough idea. Then I sketch the screens, write
-                    the code and <em className="italic">test the details.</em>
+              <div className="mx-auto max-w-[1360px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div className="lg:col-span-5">
+                  <span className="studio-eyebrow border border-black/12 bg-white/85 text-[var(--ink)] mb-5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#EE753E]" aria-hidden="true" />
+                    02 · Process
+                  </span>
+                  <h2 className="font-serif text-[clamp(2.25rem,8.5vw,3.6rem)] leading-[1.04] tracking-[-0.028em] text-[var(--ink)]">
+                    From a rough idea to{" "}
+                    <em className="italic">shipped, living work.</em>
+                  </h2>
+                  <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                    + Define · + Design · + Build
                   </p>
                 </div>
-                <div className="lg:col-span-6 flex flex-col gap-6">
-                  <div
-                    role="group"
-                    aria-label="Filter projects"
-                    className="flex flex-wrap gap-2"
-                  >
+
+                <div className="lg:col-span-7 flex flex-col gap-5">
+                  <div className="flex overflow-x-auto no-scrollbar gap-1.5 rounded-full border border-black/10 bg-white/90 p-1.5 max-w-full">
                     {filters.map((f) => {
                       const active = activeFilter === f.label;
                       return (
@@ -584,34 +594,47 @@ export function PortfolioExperience() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => setActiveFilter(f.label)}
-                          className={`min-h-[40px] rounded-full px-4 text-sm transition-colors ${
+                          className={`inline-flex min-h-[36px] shrink-0 whitespace-nowrap items-center gap-1 rounded-full px-3.5 text-xs font-medium transition-colors ${
                             active
-                              ? "bg-[var(--ink)] text-[var(--paper)]"
-                              : "border border-black/15 hover:bg-black/5"
+                              ? "bg-[#121110] text-white"
+                              : "text-[var(--ink-muted)] hover:bg-black/5 hover:text-[var(--ink)]"
                           }`}
                         >
-                          {f.label} ({f.count})
+                          <span>{f.label}</span>
+                          <sup className={`font-mono text-[9.5px] ${active ? "text-[#EE753E]" : "opacity-60"}`}>
+                            {String(f.count).padStart(2, "0")}
+                          </sup>
                         </button>
                       );
                     })}
                   </div>
+
                   <ul className="divide-y divide-black/10 border-y border-black/10">
                     {matchedProjects.map((p) => (
                       <li key={p.id}>
                         <button
                           type="button"
                           onClick={() => setSelectedProject(p)}
-                          className="flex w-full min-h-[52px] items-center justify-between py-3 text-left hover:text-[var(--cobalt)]"
+                          className="flex w-full min-h-[68px] items-center gap-3.5 py-3 text-left active:bg-black/[0.03] hover:text-[#c94f1c] transition-colors"
                         >
-                          <span className="font-medium">
-                            <span className="font-mono text-xs text-[var(--ink-muted)] mr-3">
-                              {p.index}
+                          <img
+                            src={p.desktopImage}
+                            alt=""
+                            loading="lazy"
+                            className="h-11 w-[70px] shrink-0 rounded-[8px] object-cover object-top border border-black/10"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <span className="block truncate text-[15px] font-medium tracking-[-0.015em] text-[var(--ink)]">
+                              <span className="font-mono text-[11px] text-[#c94f1c] mr-2">
+                                {p.index}
+                              </span>
+                              {p.name}
                             </span>
-                            {p.name}
-                          </span>
-                          <span className="font-mono text-xs uppercase text-[var(--ink-muted)]">
-                            {p.primaryCategory}
-                          </span>
+                            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--ink-muted)]">
+                              {p.primaryCategory}
+                            </span>
+                          </div>
+                          <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--ink-muted)]" aria-hidden="true" />
                         </button>
                       </li>
                     ))}
@@ -619,16 +642,16 @@ export function PortfolioExperience() {
                 </div>
               </div>
 
-              <div className="mx-auto mt-20 max-w-xl text-center">
-                <h2 className="font-serif text-4xl sm:text-5xl tracking-[-0.03em]">
+              <div className="mx-auto mt-16 max-w-xl text-center">
+                <h2 className="font-serif text-[clamp(2.35rem,9.5vw,3.4rem)] leading-[0.98] tracking-[-0.03em]">
                   What are you <em className="italic">building?</em>
                 </h2>
-                <p className="mt-3 text-base text-[var(--ink-muted)]">
+                <p className="mt-3 text-sm sm:text-base text-[var(--ink-muted)]">
                   Tell me what you have in mind. A rough idea is enough.
                 </p>
                 <form
                   onSubmit={handleBriefSubmit}
-                  className="mt-6 flex items-center gap-2 rounded-full bg-[#161618] p-2 pl-4 text-white shadow-lg"
+                  className="mt-6 flex items-center gap-2 rounded-full bg-[#121110] p-1.5 pl-4 text-white shadow-[0_14px_32px_rgba(18,17,16,0.18)]"
                 >
                   <Pencil className="h-4 w-4 text-white/60 shrink-0" aria-hidden="true" />
                   <label htmlFor="brief-fallback" className="visually-hidden">
@@ -640,12 +663,12 @@ export function PortfolioExperience() {
                     value={briefInput}
                     onChange={(e) => setBriefInput(e.target.value)}
                     placeholder="A website for my coffee shop…"
-                    className="min-w-0 flex-1 bg-transparent py-2 text-[16px] text-white placeholder:text-white/50 focus:outline-none"
+                    className="min-w-0 flex-1 bg-transparent py-2.5 text-[16px] text-white placeholder:text-white/50 focus:outline-none"
                   />
                   <button
                     type="submit"
                     aria-label="Carry brief to contact form"
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[var(--ink)]"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EE753E] text-white"
                   >
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
