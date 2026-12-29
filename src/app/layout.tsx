@@ -2,6 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, DM_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
+const SITE_URL = "https://www.digantapal.me";
+const SITE_TITLE = "Diganta Pal — Creative Developer & Designer";
+const SITE_DESCRIPTION =
+  "Official portfolio of Diganta Pal — creative developer, UI/UX designer, B.E. Information Technology student at UIT Burdwan, and founder of HONEST. Building websites, brands, and AI products from West Bengal, India.";
+
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
@@ -28,32 +33,190 @@ export const viewport: Viewport = {
   initialScale: 1,
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F2EFEA" },
-    { media: "(prefers-color-scheme: dark)", color: "#080A10" },
+    { media: "(prefers-color-scheme: dark)", color: "#0B0B0D" },
   ],
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.digantapal.me"),
-  title: "Diganta Pal — Creative Developer & Designer",
-  description:
-    "Personal portfolio of Diganta Pal, B.E. Information Technology student at UIT Burdwan and founder of HONEST., building web experiences, brands, and AI products.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Diganta Pal",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: "Diganta Pal Portfolio",
+  authors: [{ name: "Diganta Pal", url: SITE_URL }],
+  creator: "Diganta Pal",
+  publisher: "Diganta Pal",
+  category: "portfolio",
+  keywords: [
+    "Diganta Pal",
+    "Diganta Pal portfolio",
+    "Diganta Pal developer",
+    "Diganta Pal designer",
+    "Diganta Pal UIT Burdwan",
+    "Diganta Pal HONEST",
+    "HONEST studio",
+    "honestvisions",
+    "creative developer India",
+    "web developer West Bengal",
+    "Next.js developer India",
+    "UI/UX designer India",
+    "AI products developer",
+    "Frontend developer Burdwan",
+  ],
   alternates: {
-    canonical: "https://www.digantapal.me/",
+    canonical: `${SITE_URL}/`,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   openGraph: {
-    title: "Diganta Pal — Creative Developer & Designer",
-    description:
-      "B.E. Information Technology student at UIT Burdwan and founder of HONEST., building websites, brands, and AI products.",
-    url: "https://www.digantapal.me/",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: `${SITE_URL}/`,
     siteName: "Diganta Pal",
-    type: "website",
+    locale: "en_IN",
+    type: "profile",
+    firstName: "Diganta",
+    lastName: "Pal",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "Diganta Pal — Creative Developer & Designer, Founder of HONEST.",
+        type: "image/jpeg",
+      },
+      {
+        url: `${SITE_URL}/profile-share.jpg`,
+        width: 1200,
+        height: 1200,
+        alt: "Portrait of Diganta Pal",
+        type: "image/jpeg",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Diganta Pal — Creative Developer & Designer",
+    title: SITE_TITLE,
     description:
-      "Web development, UI/UX, branding, and AI products by Diganta Pal.",
+      "Official portfolio of Diganta Pal — creative developer, designer, UIT Burdwan IT student, and founder of HONEST.",
+    images: [
+      {
+        url: `${SITE_URL}/og-image.jpg`,
+        alt: "Diganta Pal — Creative Developer & Designer, Founder of HONEST.",
+      },
+    ],
   },
+  icons: {
+    icon: [
+      { url: "/icon.jpg", type: "image/jpeg", sizes: "512x512" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/icon.jpg"],
+  },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Diganta Pal",
+      alternateName: ["Diganta", "dp2005317"],
+      url: `${SITE_URL}/`,
+      image: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/profile-share.jpg`,
+        width: 1200,
+        height: 1200,
+      },
+      jobTitle: "Creative Developer & Designer",
+      description: SITE_DESCRIPTION,
+      email: "mailto:dp2005317@gmail.com",
+      address: {
+        "@type": "PostalAddress",
+        addressRegion: "West Bengal",
+        addressCountry: "IN",
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "University Institute of Technology (UIT), Burdwan University",
+        },
+        {
+          "@type": "EducationalOrganization",
+          name: "The Gurukul, Jalandhar",
+        },
+      ],
+      worksFor: {
+        "@type": "Organization",
+        name: "HONEST.",
+        url: "https://honestvisions.app/",
+      },
+      founder: {
+        "@type": "Organization",
+        name: "HONEST.",
+        url: "https://honestvisions.app/",
+      },
+      sameAs: [
+        "https://www.linkedin.com/in/diganta-pal",
+        "https://github.com/dp2005317",
+        "https://honestvisions.app/",
+      ],
+      knowsAbout: [
+        "Web Development",
+        "UI/UX Design",
+        "Creative Development",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Three.js",
+        "GSAP",
+        "Tailwind CSS",
+        "Generative AI",
+        "Brand Identity",
+      ],
+      knowsLanguage: ["English", "Hindi", "Bengali", "Punjabi"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "Diganta Pal",
+      alternateName: "Diganta Pal Portfolio",
+      description: SITE_DESCRIPTION,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${SITE_URL}/#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profilepage`,
+      url: `${SITE_URL}/`,
+      name: SITE_TITLE,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      about: { "@id": `${SITE_URL}/#person` },
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/og-image.jpg`,
+        width: 1200,
+        height: 630,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -67,6 +230,10 @@ export default function RootLayout({
       className={`${instrumentSerif.variable} ${dmSans.variable} ${geistMono.variable}`}
     >
       <body className="min-h-full bg-[var(--paper)] text-[var(--ink)] font-sans antialiased overflow-x-clip">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         {children}
       </body>
     </html>
