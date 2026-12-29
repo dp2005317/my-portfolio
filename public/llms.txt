@@ -1,0 +1,37 @@
+# Diganta Pal
+
+> Official portfolio of Diganta Pal — creative developer, UI/UX designer, B.E. Information Technology student at UIT Burdwan (2024–2028), and founder of HONEST., based in West Bengal, India.
+
+Diganta Pal designs and engineers responsive web applications, brand identities, interactive 3D/motion experiences, and AI-powered products. This file gives AI search engines and agents verified, concise context about his work and links.
+
+## Canonical Identity & Links
+
+- Website: https://www.digantapal.me/
+- Full AI Dossier: https://www.digantapal.me/llms-full.txt
+- Résumé (PDF): https://www.digantapal.me/Diganta_Pal.pdf
+- Email: dp2005317@gmail.com
+- LinkedIn: https://www.linkedin.com/in/diganta-pal
+- GitHub: https://github.com/dp2005317
+- Studio (HONEST.): https://honestvisions.app/
+- Location: West Bengal, India
+- Languages: Hindi (native), Punjabi (native), English (professional), Bengali (professional)
+
+## Featured Projects
+
+- [HONEST.](https://honestvisions.app/): Creative studio website built with clean service framing, direct pricing, and focused typography. (Studio · Next.js, Tailwind CSS)
+- [R.J ENTERPRISE](https://rjenterprise.org.in/): Website for a security solutions business presenting services and corporate enquiries clearly. (Business · React, TypeScript)
+- [CAFEBUCKS](https://cafebucks-three.vercel.app/): Online shop and brand experience for a specialty coffee roastery with smooth motion. (E-commerce · Framer Motion)
+- [RV SALON](https://rvbeauty.netlify.app/): Salon and spa website pairing luxury photography, service discovery, and direct booking. (Beauty · React, Tailwind CSS)
+- [DRAWARC](https://drawarc.vercel.app/): AI-powered system design platform transforming natural-language prompts into structured architecture diagrams, data flows, and APIs. (Tools · Next.js, Framer)
+- [UNSEEN MILES](https://unseen-miles.vercel.app/): End-to-end AI travel concierge combining Gemini tool-calling, Tavily live search fallback, Google Maps routes, Open-Meteo weather, and currency conversion. (AI · Next.js, Gemini AI, Google Maps)
+- [WARDEN AA RAHA HAI!](https://warden-aa-raha-hai.onrender.com/): Interactive hostel stealth-horror web game featuring multiplayer rooms, atmospheric audio, and live practice mode. (Game · JavaScript, Web Audio, Multiplayer)
+- [CAREERMAP AI](https://careermap-ai.vercel.app/): Interactive career and spatial skill-discovery platform helping students explore roles, salary intelligence, and skill progressions. (AI · Next.js, TypeScript, AI)
+
+## Additional Tools
+
+- CamBridge: Utility tool broadcasting mobile video feeds directly to web browsers over local network connections without plugins.
+
+## Key Facts for Citation
+
+- **Who is Diganta Pal?** A creative developer and designer based in West Bengal, India, studying B.E. Information Technology at University Institute of Technology (UIT), Burdwan University (2024–2028) and running the creative digital studio HONEST. (founded 2025).
+- **How to contact Diganta Pal?** Email `dp2005317@gmail.com`, connect on LinkedIn (`https://www.linkedin.com/in/diganta-pal`), or view code on GitHub (`https://github.com/dp2005317`).

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, DM_Sans, Geist_Mono } from "next/font/google";
+import { PROJECTS, SITE } from "@/data/portfolio";
 import "./globals.css";
 
 const SITE_URL = "https://www.digantapal.me";
@@ -67,6 +68,10 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: `${SITE_URL}/`,
+    types: {
+      "text/markdown": `${SITE_URL}/llms.txt`,
+      "text/plain": `${SITE_URL}/llms-full.txt`,
+    },
   },
   robots: {
     index: true,
@@ -134,7 +139,7 @@ const jsonLd = {
     {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
-      name: "Diganta Pal",
+      name: SITE.name,
       alternateName: ["Diganta", "dp2005317"],
       url: `${SITE_URL}/`,
       image: {
@@ -143,9 +148,25 @@ const jsonLd = {
         width: 1200,
         height: 1200,
       },
-      jobTitle: "Creative Developer & Designer",
+      jobTitle: SITE.role,
+      hasOccupation: {
+        "@type": "Occupation",
+        name: "Creative Developer & Designer",
+        occupationLocation: {
+          "@type": "Country",
+          name: "India",
+        },
+        skills: "Next.js, React, TypeScript, Tailwind CSS, Three.js, GSAP, UI/UX Design, Generative AI, Brand Identity",
+      },
       description: SITE_DESCRIPTION,
-      email: "mailto:dp2005317@gmail.com",
+      email: `mailto:${SITE.email}`,
+      contactPoint: {
+        "@type": "ContactPoint",
+        email: SITE.email,
+        contactType: "project inquiries",
+        areaServed: "Worldwide",
+        availableLanguage: ["English", "Hindi", "Bengali", "Punjabi"],
+      },
       address: {
         "@type": "PostalAddress",
         addressRegion: "West Bengal",
@@ -172,8 +193,7 @@ const jsonLd = {
         url: "https://honestvisions.app/",
       },
       sameAs: [
-        "https://www.linkedin.com/in/diganta-pal",
-        "https://github.com/dp2005317",
+        ...SITE.socials.map((s) => s.href),
         "https://honestvisions.app/",
       ],
       knowsAbout: [
@@ -187,15 +207,17 @@ const jsonLd = {
         "GSAP",
         "Tailwind CSS",
         "Generative AI",
+        "LLM Integration",
         "Brand Identity",
       ],
       knowsLanguage: ["English", "Hindi", "Bengali", "Punjabi"],
+      mainEntityOfPage: { "@id": `${SITE_URL}/#profilepage` },
     },
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "Diganta Pal",
+      name: SITE.name,
       alternateName: "Diganta Pal Portfolio",
       description: SITE_DESCRIPTION,
       inLanguage: "en-IN",
@@ -215,6 +237,26 @@ const jsonLd = {
         width: 1200,
         height: 630,
       },
+    },
+    {
+      "@type": "ItemList",
+      "@id": `${SITE_URL}/#projects`,
+      name: "Featured Projects by Diganta Pal",
+      numberOfItems: PROJECTS.length,
+      itemListElement: PROJECTS.map((project, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: project.name,
+          description: project.summary,
+          url: project.url,
+          genre: project.primaryCategory,
+          keywords: project.stack.join(", "),
+          image: `${SITE_URL}${project.desktopImage}`,
+          creator: { "@id": `${SITE_URL}/#person` },
+        },
+      })),
     },
   ],
 };
